@@ -88,7 +88,7 @@ function writeRows_(rows) {
     sh.getRange(2, 1, data.length, header.length).setValues(data).setWrap(true).setVerticalAlignment("top");
     // Colores por estado
     const colors = data.map((r) => {
-      const c = r[3] === "Cambiar" ? "#fbe3e1" : r[3] === "Está bien" ? "#e3f2e8" : r[3] === "Respondido" ? "#e8eefb" : "#ffffff";
+      const c = r[3] === "Cambiar" ? "#fbe3e1" : r[3] === "Está bien" ? "#e3f2e8" : r[3] === "Respondido" ? "#e8eefb" : r[3] === "Actualizado · revisar" ? "#fff1cc" : "#ffffff";
       return Array(header.length).fill(c);
     });
     sh.getRange(2, 1, data.length, header.length).setBackgrounds(colors);

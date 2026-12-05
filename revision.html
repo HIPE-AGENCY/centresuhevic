@@ -95,6 +95,19 @@
         }
         .item[data-status="ok"] { border-color: rgba(46,125,79,.45); }
         .item[data-status="change"] { border-color: rgba(183,58,55,.5); }
+        .item[data-status="updated"] { border-color: #d39a2c; box-shadow: 0 0 0 3px rgba(211,154,44,.15); }
+        .badge-updated { margin-left: auto; font-size: 12px; font-weight: 700; color: #fff; background: #c4871b; border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+        .updated-box { margin: 14px 20px 0; padding: 12px 14px; border-radius: 10px; background: #fff5df; border: 1px solid #f0d397; font-size: 14px; color: #5e4310; display: grid; gap: 6px; }
+        .updated-box .u-title { font-weight: 700; color: #8a5a00; }
+        .updated-box .u-label { font-weight: 600; }
+        .updated-box .u-text { white-space: pre-line; }
+        .rounds { margin: 10px 20px 0; font-size: 14px; color: var(--muted); }
+        .rounds summary { cursor: pointer; font-weight: 600; }
+        .rounds .round { margin: 8px 0 12px; padding-left: 10px; border-left: 2px solid var(--line); display: grid; gap: 4px; }
+        .rounds .u-text { white-space: pre-line; }
+        .updated-notice { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #fff5df; border: 1px solid #f0d397; color: #5e4310; font-size: 15px; }
+        .updated-notice b { color: #8a5a00; }
+        .updated-notice a { color: #8a5a00; font-weight: 600; }
         .item-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px 0; }
         .code {
             font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
@@ -239,6 +252,7 @@
             <div class="hero-actions">
                 <a class="btn-outline" href="index.html" target="_blank" rel="noopener">Abrir la web en otra pestaña ↗</a>
             </div>
+            <div class="updated-notice" id="updatedNotice" hidden></div>
             <ul class="toc" id="toc"></ul>
         </section>
 
@@ -299,8 +313,9 @@
       "type": "list",
       "value": [
        "Especialidades",
-       "Servicios",
-       "Sobre Nuria",
+       "Otros servicios",
+       "Nuria Suhevic",
+       "Colaboradoras",
        "Contacto"
       ]
      }
@@ -308,12 +323,22 @@
     "id": "1.2"
    },
    {
-    "label": "Email en la cabecera",
+    "label": "Datos de contacto en la cabecera",
     "fields": [
      {
       "label": "Email",
       "type": "text",
       "value": "secretaria@centresuhevic.com"
+     },
+     {
+      "label": "Teléfono",
+      "type": "text",
+      "value": "936 38 36 47"
+     },
+     {
+      "label": "Dirección",
+      "type": "text",
+      "value": "C/ Tresols, 3, bajos local izq. · 08850 Gavà"
      }
     ],
     "id": "1.3"
@@ -340,12 +365,18 @@
     "id": "2.1"
    },
    {
-    "label": "Título grande",
+    "label": "Logo y título grande",
     "fields": [
+     {
+      "label": "Logo sobre la imagen",
+      "type": "image",
+      "value": "assets/logos/LogoSuhevic.svg",
+      "note": "En la web se ve en blanco, a la derecha, junto al botón CONTACTO: es donde se habla del centro, y así no queda justo debajo del logo del menú."
+     },
      {
       "label": "Título",
       "type": "text",
-      "value": "NURIA SUHEVIC"
+      "value": "NURIA SUHEVIC BELLONCH"
      }
     ],
     "id": "2.2"
@@ -356,7 +387,7 @@
      {
       "label": "Texto",
       "type": "text",
-      "value": "Centro autorizado dirigido por Nuria Suhevic Bellonch. Más de 20 años acompañando a niños, adolescentes, adultos y familias en su proceso terapéutico, con un enfoque multidisciplinar y cercano."
+      "value": "Centro de Psicología y otras especialidades clínicas. Fundado y dirigido por Nuria Suhevic desde el año 2005. Más de 20 años acompañando a niños, adolescentes, adultos y familias con un enfoque terapéutico profesional y multidisciplinar."
      }
     ],
     "id": "2.3"
@@ -463,12 +494,12 @@
     "id": "3.3"
    },
    {
-    "label": "Especialidad: Forense",
+    "label": "Especialidad: Psicología Forense",
     "fields": [
      {
       "label": "Nombre",
       "type": "text",
-      "value": "Forense"
+      "value": "Psicología Forense"
      },
      {
       "label": "Foto",
@@ -477,18 +508,23 @@
       "note": "Foto provisional de baja resolución: si os gusta, necesitamos la original en alta calidad."
      },
      {
-      "label": "Etiquetas",
+      "label": "Etiqueta",
       "type": "list",
       "value": [
-       "Peritajes",
-       "Asesoramiento"
+       "Informes periciales"
       ]
+     },
+     {
+      "label": "Descripción",
+      "type": "text",
+      "value": "Evaluación psicológica especializada en el ámbito judicial, orientada a analizar y valorar aspectos psicológicos relevantes en procedimientos legales. Elaboramos informes periciales fundamentados técnicamente, objetivos e independientes, que pueden aportar información especializada y servir de apoyo a la toma de decisiones judiciales."
      }
     ],
-    "id": "3.4"
+    "id": "3.4",
+    "note": "El nombre del carrusel es «Psicología Forense» (una sola línea para que quepa en el carrusel), con «Informes periciales» como etiqueta. La descripción aparece debajo de los nombres del carrusel mientras se muestra esta especialidad."
    },
    {
-    "label": "Especialidad: Neuropsicología",
+    "label": "Especialidad: Neuropsicología (eliminada)",
     "fields": [
      {
       "label": "Nombre",
@@ -510,7 +546,8 @@
       ]
      }
     ],
-    "id": "3.5"
+    "id": "3.5",
+    "note": "Quitada de la web: del carrusel de especialidades, del formulario de contacto, de las preguntas frecuentes y de la descripción para Google."
    },
    {
     "label": "Cifra destacada",
@@ -560,7 +597,7 @@
      {
       "label": "Descripción",
       "type": "text",
-      "value": "Sesiones a distancia con la misma calidez y rigor que en consulta. Aplicable a orientación a padres, terapia con adolescentes y casos de reeducación o logopedia que lo permitan."
+      "value": "Un espacio de acompañamiento y trabajo terapéutico adaptado al entorno digital, con la misma cercanía, atención personalizada y rigor profesional que las sesiones presenciales. Una modalidad cómoda y flexible que facilita el acceso a la intervención desde cualquier lugar."
      },
      {
       "label": "Puntos destacados",
@@ -582,7 +619,7 @@
     "id": "4.1"
    },
    {
-    "label": "Servicio: Terapia de grupos",
+    "label": "Servicio: Terapia grupal",
     "fields": [
      {
       "label": "Foto principal",
@@ -599,22 +636,23 @@
      {
       "label": "Título",
       "type": "text",
-      "value": "Terapia de grupos"
+      "value": "Terapia grupal"
      },
      {
       "label": "Descripción",
       "type": "text",
-      "value": "Espacios grupales reducidos donde compartir herramientas, contraste y aprendizaje. Diseñados con objetivos concretos para niños, adolescentes y adultos."
+      "value": "Un espacio para compartir, aprender y crecer junto a otras personas. Los grupos ofrecen la oportunidad de expresar vivencias, descubrir nuevas perspectivas y adquirir herramientas en un entorno de confianza, respeto y acompañamiento profesional."
      },
      {
       "label": "Puntos destacados",
       "type": "list",
       "value": [
-       "Habilidades sociales (TEA · TDAH)",
-       "Autoestima y dependencia emocional",
-       "Gestión del estrés",
-       "Resolución de conflictos",
-       "Técnicas de estudio y comprensión lectora"
+       "Grupos reducidos",
+       "Objetivos terapéuticos específicos (habilidades sociales, trastorno del espectro autista, técnicas de estudio…)",
+       "Aprendizaje y enriquecimiento compartido",
+       "Desarrollo de habilidades sociales y emocionales",
+       "Actividades y dinámicas adaptadas a cada edad",
+       "Acompañamiento profesional"
       ]
      },
      {
@@ -642,17 +680,18 @@
      {
       "label": "Descripción",
       "type": "text",
-      "value": "Un espacio de encuentro, análisis y reflexión entre un experto en psicología y el padre, madre o tutor/a del menor para acompañar mejor su proceso."
+      "value": "Un espacio de escucha, reflexión y acompañamiento dirigido a padres, madres y tutores, para comprender mejor las necesidades de sus hijos y adquirir herramientas que les ayuden a acompañar su desarrollo emocional, personal y educativo. Un asesoramiento personalizado, adaptado a las circunstancias de cada familia."
      },
      {
       "label": "Puntos destacados",
       "type": "list",
       "value": [
-       "Pautas concretas",
-       "Comunicación familiar",
-       "Manejo de conducta",
-       "Apoyo en diagnósticos",
-       "Coordinación con escuela"
+       "Comprender las necesidades de los hijos",
+       "Orientación ante dificultades emocionales y de conducta",
+       "Herramientas y estrategias educativas",
+       "Acompañamiento en las diferentes etapas del desarrollo",
+       "Apoyo en situaciones familiares complejas",
+       "Asesoramiento individualizado"
       ]
      },
      {
@@ -1118,7 +1157,7 @@
      {
       "label": "Respuesta",
       "type": "text",
-      "value": "Psicología clínica infanto-juvenil y de adultos, terapia familiar y de pareja, EMDR para trauma, psicopedagogía y reeducación del aprendizaje, logopedia (lenguaje, habla, voz y deglución), neuropsicología y psicología forense (peritajes). También terapia online, terapia de grupos y orientación a padres."
+      "value": "Psicología clínica infanto-juvenil y de adultos, terapia familiar y de pareja, EMDR para trauma, psicopedagogía y reeducación del aprendizaje, logopedia (lenguaje, habla, voz y deglución) y psicología forense (informes periciales). También terapia online, terapia grupal y orientación a padres."
      }
     ],
     "id": "9.7"
@@ -1170,10 +1209,9 @@
        "Psicología infanto-juvenil",
        "Psicopedagogía",
        "Logopedia",
-       "Neuropsicología",
-       "Psicología forense / peritajes",
+       "Psicología forense / informes periciales",
        "Terapia online",
-       "Terapia de grupos",
+       "Terapia grupal",
        "Otros"
       ]
      }
@@ -1306,7 +1344,7 @@
      {
       "label": "Descripción",
       "type": "text",
-      "value": "Centre Suhevic, centro de psicología en Gavà dirigido por Nuria Suhevic. Psicología clínica infantil, adolescentes y adultos, logopedia, psicopedagogía, neuropsicología y forense."
+      "value": "Centre Suhevic, centro de psicología en Gavà dirigido por Nuria Suhevic. Psicología clínica infantil, adolescentes y adultos, logopedia, psicopedagogía y psicología forense."
      }
     ],
     "id": "12.1"
@@ -1390,6 +1428,14 @@
             }
         }
 
+        // Estados: "" pendiente · "ok" está bien · "change" cambiar ·
+        // "updated" lo hemos cambiado y el cliente tiene que volver a revisarlo.
+        // st.rounds guarda cada vuelta: { asked, askedAt, done, doneAt }.
+        const STATUS_LABEL = { ok: "Está bien", change: "Cambiar", updated: "Actualizado · revisar" };
+        const reviewed = (st) => st.status === "ok" || st.status === "change";
+        const lastRound = (st) => (st.rounds && st.rounds.length ? st.rounds[st.rounds.length - 1] : null);
+        const fmtDate = (d) => new Date(d).toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+
         // Filas legibles para la hoja "Respuestas"
         function rows() {
             const out = [];
@@ -1403,7 +1449,12 @@
                     const ch = st.status === "change"
                         ? it.fields.map((f, i) => ((st.changes[i] || "").trim() ? `${f.label}: ${st.changes[i].trim()}` : "")).filter(Boolean).join("\n")
                         : "";
-                    const label = st.status === "ok" ? "Está bien" : st.status === "change" ? "Cambiar" : "Pendiente";
+                    const label = STATUS_LABEL[st.status] || "Pendiente";
+                    if (st.status === "updated") {
+                        const r = lastRound(st) || {};
+                        out.push([it.id, sec.title, it.label, label, r.asked ? `Pedido: ${r.asked}` : "", r.done ? `Hecho: ${r.done}` : "", st.at || ""]);
+                        return;
+                    }
                     out.push([it.id, sec.title, it.label, label, ch, st.status === "change" ? (st.changes.extra || "").trim() : "", st.at || ""]);
                 });
                 const c = (state.sections[sec.id] || "").trim();
@@ -1481,7 +1532,8 @@
 
         function renderItem(it) {
             const st = itemState(it.id);
-            const head = `<div class="item-head"><span class="code">${it.id}</span><h3 class="item-title">${esc(it.label)}</h3></div>`;
+            const isUpdated = st.status === "updated";
+            const head = `<div class="item-head"><span class="code">${it.id}</span><h3 class="item-title">${esc(it.label)}</h3>${isUpdated ? `<span class="badge-updated">Actualizado · revísalo</span>` : ""}</div>`;
             if (it.kind === "question") {
                 return `<article class="item" id="i-${it.id}" data-status="${st.answer ? "ok" : ""}">${head}
                     <div class="question-body"><p>${esc(it.question)}</p>
@@ -1499,7 +1551,14 @@
                     <label class="input-label" for="c-${it.id}-${i}">${esc(f.label)} · nuevo</label>
                     <textarea id="c-${it.id}-${i}" rows="${f.type === "text" && f.value.length > 140 ? 5 : 2}" data-change="${it.id}" data-field="${i}" placeholder="${esc(changePlaceholder(f))}">${esc(st.changes[i] || "")}</textarea>
                 </div>`).join("");
-            return `<article class="item" id="i-${it.id}" data-status="${st.status}">${head}
+            const rounds = st.rounds || [];
+            const cur = isUpdated ? rounds[rounds.length - 1] : null;
+            const past = isUpdated ? rounds.slice(0, -1) : rounds;
+            const roundText = (r) => `${r.asked ? `<div><span class="u-label">Lo que pediste${r.askedAt ? ` (${fmtDate(r.askedAt)})` : ""}:</span><div class="u-text">${esc(r.asked)}</div></div>` : ""}
+                ${r.done ? `<div><span class="u-label">Lo que hemos hecho${r.doneAt ? ` (${fmtDate(r.doneAt)})` : ""}:</span><div class="u-text">${esc(r.done)}</div></div>` : ""}`;
+            const updatedBox = cur ? `<div class="updated-box"><div class="u-title">✓ Lo hemos actualizado. Míralo otra vez y marca «Está bien» o pide otro cambio.</div>${roundText(cur)}</div>` : "";
+            const history = past.length ? `<details class="rounds"><summary>Historial de cambios (${past.length})</summary>${past.map((r) => `<div class="round">${roundText(r)}</div>`).join("")}</details>` : "";
+            return `<article class="item" id="i-${it.id}" data-status="${st.status}">${head}${updatedBox}${history}
                 <div class="item-body">${body}${note}</div>
                 <div class="decision" role="radiogroup" aria-label="Revisión de ${esc(it.label)}">
                     <label class="choice ok"><input type="radio" name="r-${it.id}" value="ok" ${st.status === "ok" ? "checked" : ""}><span>Está bien</span></label>
@@ -1531,20 +1590,26 @@
 
         function refresh() {
             const all = reviewable();
-            const done = all.filter((i) => itemState(i.id).status).length;
+            const done = all.filter((i) => reviewed(itemState(i.id))).length;
+            const upd = all.filter((i) => itemState(i.id).status === "updated");
+            const notice = document.getElementById("updatedNotice");
+            notice.hidden = !upd.length;
+            notice.innerHTML = upd.length
+                ? `<b>Hemos aplicado ${upd.length === 1 ? "1 cambio" : `${upd.length} cambios`} de los que pediste.</b> Están marcados en amarillo para que los revises otra vez: ${upd.map((i) => `<a href="#i-${i.id}">${i.id}</a>`).join(", ")}.`
+                : "";
             document.getElementById("progressLabel").textContent = `${done} de ${all.length} revisados`;
             document.getElementById("progressBar").style.width = `${all.length ? (done / all.length) * 100 : 0}%`;
             document.getElementById("toc").innerHTML = DATA.map((sec) => {
                 const its = sec.items.filter((i) => i.kind !== "question");
-                const d = its.filter((i) => itemState(i.id).status).length;
+                const d = its.filter((i) => reviewed(itemState(i.id))).length;
                 const complete = its.length ? d === its.length : sec.items.some((i) => itemState(i.id).answer);
                 return `<li><a href="#s-${sec.id}" class="${complete ? "done" : ""}">${esc(sec.title)} <span class="count">${its.length ? `${d}/${its.length}` : "✎"}</span></a></li>`;
             }).join("");
             const ok = all.filter((i) => itemState(i.id).status === "ok").length;
             const ch = all.filter((i) => itemState(i.id).status === "change").length;
             document.getElementById("stats").innerHTML =
-                `<div><b>${ok}</b>están bien</div><div><b>${ch}</b>a cambiar</div><div><b>${all.length - done}</b>sin revisar</div>`;
-            const pending = all.filter((i) => !itemState(i.id).status);
+                `<div><b>${ok}</b>están bien</div><div><b>${ch}</b>a cambiar</div>${upd.length ? `<div><b>${upd.length}</b>actualizados para revisar</div>` : ""}<div><b>${all.length - done - upd.length}</b>sin revisar</div>`;
+            const pending = all.filter((i) => !reviewed(itemState(i.id)));
             const m = document.getElementById("missing");
             m.hidden = !pending.length;
             m.textContent = pending.length ? `Faltan por revisar: ${pending.slice(0, 12).map((i) => i.id).join(", ")}${pending.length > 12 ? "…" : ""}. Puedes enviarlo igualmente.` : "";
@@ -1554,9 +1619,14 @@
             const r = e.target.closest('input[type="radio"][name^="r-"]');
             if (!r) return;
             const id = r.name.slice(2);
+            const wasUpdated = itemState(id).status === "updated";
             itemState(id).status = r.value;
             itemState(id).at = new Date().toISOString();
-            document.getElementById("i-" + id).dataset.status = r.value;
+            const art = document.getElementById("i-" + id);
+            if (wasUpdated) {
+                const it = reviewable().find((i) => i.id === id);
+                art.outerHTML = renderItem(it);
+            } else art.dataset.status = r.value;
             if (r.value === "change") {
                 const first = document.querySelector(`#i-${CSS.escape(id)} .changes textarea`);
                 if (first) setTimeout(() => first.focus(), 50);
@@ -1588,7 +1658,9 @@
             lines.push("REVISIÓN DE CONTENIDOS · WEB CENTRE SUHEVIC");
             if (state.reviewer) lines.push("Revisado por: " + state.reviewer);
             lines.push(`Fecha: ${new Date().toLocaleDateString("es-ES")}`);
-            lines.push(`Resumen: ${ok} están bien · ${ch} a cambiar · ${all.length - ok - ch} sin revisar`);
+            const up = all.filter((i) => itemState(i.id).status === "updated");
+            lines.push(`Resumen: ${ok} están bien · ${ch} a cambiar · ${up.length ? `${up.length} actualizados sin volver a revisar · ` : ""}${all.length - ok - ch - up.length} sin revisar`);
+            if (up.length) lines.push("Actualizados pendientes de volver a revisar: " + up.map((i) => i.id).join(", "));
             if (state.photosNote) lines.push("Fotos: " + state.photosNote);
             DATA.forEach((sec) => {
                 const out = [];
@@ -1611,6 +1683,8 @@
                 const c = (state.sections[sec.id] || "").trim();
                 if (c) out.push(`Comentarios de la sección: ${c}`);
                 const pending = sec.items.filter((i) => i.kind !== "question" && !itemState(i.id).status).map((i) => i.id);
+                const again = sec.items.filter((i) => itemState(i.id).status === "updated").map((i) => i.id);
+                if (again.length) out.push(`Actualizados, falta volver a revisar: ${again.join(", ")}`);
                 if (pending.length) out.push(`Sin revisar: ${pending.join(", ")}`);
                 if (out.length) lines.push("", `── ${String(sec.n).padStart(2, "0")} ${sec.title.toUpperCase()} ──`, ...out);
             });

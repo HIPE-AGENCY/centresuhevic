@@ -95,9 +95,32 @@
         });
     };
 
+    /* Enlaces del menú que abren una pestaña concreta (Nuria Suhevic / Colaboradoras)
+    -------------------------------------------------------------------------*/
+    var menuTabLinks = () => {
+        $(document).on("click", "[data-open-tab]", function () {
+            var $tab = $('.suhevic-tab[data-tab="' + $(this).data("open-tab") + '"]');
+            if ($tab.length && !$tab.hasClass("active")) $tab.trigger("click");
+        });
+    };
+
+    /* Altura real de la cabecera → --header-h (la usa el hero para ocupar
+       justo lo que queda de pantalla)
+    -------------------------------------------------------------------------*/
+    var headerHeight = () => {
+        var header = document.querySelector(".tf-header");
+        if (!header) return;
+        var set = () => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+        set();
+        if (window.ResizeObserver) new ResizeObserver(set).observe(header);
+        else window.addEventListener("resize", set);
+    };
+
     // Dom Ready
     $(function () {
+        headerHeight();
         aboutTabs();
+        menuTabLinks();
         teamSlider();
         teamDrawer();
         reviewsSlider();

@@ -294,12 +294,16 @@ window.onload = function () {
         });
 
         const $tags = $(".work-tag li");
+        const $descs = $(".specialty-desc li");
         $for.on("beforeChange", function (event, slick, currentSlide, nextSlide) {
             $tags.removeClass("active");
             $tags.eq(nextSlide).addClass("active");
+            $descs.removeClass("active");
+            $descs.eq(nextSlide).addClass("active");
         });
 
         $tags.eq(0).addClass("active");
+        $descs.eq(0).addClass("active");
         $nav.trigger("afterChange", [$nav.slick("getSlick"), 0]);
     }
 };

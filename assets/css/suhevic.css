@@ -170,12 +170,7 @@ body {
     white-space: nowrap;
 }
 
-/* "SUHEVIC_" gigante del hero — oculto en móvil */
-@media (max-width: 767px) {
-    .section-hero-v1 .davies-large {
-        display: none;
-    }
-}
+/* Nombre del hero: en móvil se mantiene, más pequeño (ver bloque REVISIÓN CLIENTE) */
 
 /* Header en desktop sobre fondo crema → texto warm-dark */
 @media (min-width: 768px) {
@@ -555,9 +550,9 @@ body {
     color: var(--suhevic-warm-dark);
 }
 
-/* Nombres más contenidos para que "Neuropsicología" quepa en su columna */
+/* Nombres más contenidos para que "Psicología Forense" quepa en su columna */
 .section-selected-work .slick-nav .text-slide {
-    font-size: clamp(28px, 4vw, 60px);
+    font-size: clamp(24px, 3.3vw, 52px);
     line-height: 1.15;
     white-space: nowrap;
 }
@@ -746,13 +741,19 @@ body {
     display: inline;
 }
 
-/* El hero empieza debajo del header (≈100px): restamos esa altura para que
-   el nombre y el botón entren en la primera pantalla y la animación de
-   entrada del nombre se dispare sin tener que hacer scroll */
-@media (min-width: 768px) and (max-width: 1599px) {
-    .section-hero-v1 {
-        min-height: calc(100vh - 100px);
-    }
+/* Una sola vista al abrir: el vídeo ocupa toda la pantalla y la cabecera
+   (translúcida) va encima. --header-h lo mide suhevic.js; 140px es el valor
+   de reserva. svh evita que en móvil la barra del navegador tape el botón. */
+.tf-header {
+    position: relative;
+    z-index: 20;
+    margin-bottom: calc(-1 * var(--header-h, 140px));
+    background-color: rgba(250, 246, 241, 0.7);
+}
+.section-hero-v1 {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h, 140px) + 40px);
 }
 
 /* Sin la lista de especialidades ni "Atendiendo en Gavà / Desde 2005":
@@ -1201,4 +1202,423 @@ body {
 /* Flechas ANT/SIG de especialidades en la columna derecha (antes ocupada por "+20") */
 .section-selected-work .content-wrap-2 .col-right .group-btn-slider {
     margin-top: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REVISIÓN CLIENTE (dic 2026)
+   ────────────────────────────────────────────────────────────── */
+
+/* 1.1 Logo de la cabecera más grande */
+.tf-header .logo-site-img {
+    height: 48px;
+}
+@media (min-width: 992px) {
+    .tf-header .logo-site-img {
+        height: 60px;
+    }
+}
+
+/* Cabecera: barra fina de contacto arriba + logo y menú en una fila */
+.tf-header {
+    padding-top: 0;
+}
+.tf-header .header-topbar {
+    background-color: var(--suhevic-warm-dark);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+.tf-header .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+@media (max-width: 1199px) {
+    .tf-header .header-topbar {
+        margin-bottom: 12px;
+    }
+}
+
+/* 1.2 Menú más grande y visual, en una sola fila */
+.tf-header .nav-menu-main {
+    flex-wrap: nowrap;
+    column-gap: clamp(16px, 2vw, 36px);
+}
+.tf-header .nav-menu-main .item-link {
+    font-size: clamp(13px, 1.02vw, 16px);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    gap: 6px;
+    position: relative;
+    white-space: nowrap;
+}
+.tf-header .nav-menu-main .item-link span {
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 600;
+    color: var(--primary) !important;
+}
+.tf-header .nav-menu-main .item-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+.tf-header .nav-menu-main .item-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* 1.3 Teléfono, email y dirección en la barra de arriba */
+.tf-header .header-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 2px;
+    margin: 0;
+    padding: 7px 0;
+    font-style: normal;
+}
+.tf-header .header-topbar .header-contact a {
+    color: rgba(255, 255, 255, 0.85) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.tf-header .header-topbar .header-contact a:hover {
+    color: #ffffff !important;
+}
+@media (max-width: 767px) {
+    .tf-header .header-contact {
+        justify-content: center;
+        column-gap: 14px;
+        padding: 6px 0;
+        font-size: 11px;
+        line-height: 1.45;
+        text-align: center;
+    }
+    /* El botón MENÚ sobre la cabecera crema */
+    .tf-header .btn-mobile-menu,
+    .tf-header .btn-mobile-menu .icon {
+        color: var(--suhevic-warm-dark) !important;
+    }
+    /* Nombre visible en móvil, más pequeño, encima del párrafo */
+    .section-hero-v1 .suhevic-hero-name {
+        font-size: clamp(34px, 10vw, 52px);
+        line-height: 0.95;
+        margin-bottom: 20px;
+    }
+}
+
+/* 2.2 Nombre completo más pequeño; el logo va a la derecha, en línea con el botón */
+.section-hero-v1 .suhevic-hero-name {
+    font-size: clamp(44px, 6.4vw, 112px);
+}
+.section-hero-v1 .suhevic-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.section-hero-v1 .suhevic-hero-logo {
+    display: block;
+    height: 68px;
+    width: auto;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+}
+
+/* 2.4 Botón de contacto más grande */
+.section-hero-v1 .tf-btn.suhevic-hero-cta {
+    height: 54px;
+    padding: 0 36px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+}
+
+/* 3.4 Descripciones de especialidad bajo los nombres del carrusel.
+   Todas ocupan la misma celda de la rejilla: el bloque reserva siempre la
+   altura de la más larga y la sección no cambia de tamaño al rotar. */
+.section-selected-work .specialty-desc {
+    display: grid;
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    max-width: 440px;
+}
+.section-selected-work .specialty-desc li {
+    grid-area: 1 / 1;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(71, 68, 65, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+}
+.section-selected-work .specialty-desc li.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   OTROS SERVICIOS — una pantalla exacta, como el hero
+   La foto toma la altura que deja libre el resto (título, márgenes y
+   flechas ≈ 300px) con su proporción 4:5. Si el texto no cabe en una
+   pantalla muy baja, la sección crece en vez de cortar contenido.
+   ────────────────────────────────────────────────────────────── */
+.section-service-2 {
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: center;
+    padding-top: clamp(28px, 6vh, 72px);
+    padding-bottom: clamp(28px, 6vh, 72px);
+}
+.section-service-2 .s-header {
+    padding-bottom: 0;
+    margin-bottom: clamp(16px, 3vh, 40px);
+}
+.section-service-2 .s-header h2 {
+    font-size: clamp(36px, 6vh, 80px);
+    line-height: 1;
+}
+.section-service-2 .services-controls {
+    margin-top: clamp(16px, 3vh, 40px);
+}
+
+@media (min-width: 992px) {
+    .section-service-2 .wg-service-2 {
+        align-items: center;
+    }
+    .section-service-2 .wg-service-2 .main-image {
+        flex-shrink: 0;
+        width: auto;
+        max-width: none;
+        height: clamp(320px, calc(100svh - 300px), 530px);
+        aspect-ratio: 4 / 5;
+    }
+    .section-service-2 .wg-service-2 .main-image .image,
+    .section-service-2 .wg-service-2 .main-image .image img {
+        width: 100%;
+        height: 100%;
+    }
+    .section-service-2 .wg-service-2 .desc,
+    .section-service-2 .wg-service-2 .br-line {
+        margin-bottom: clamp(16px, 2.6vh, 32px);
+    }
+    .section-service-2 .wg-service-2 .tf-list {
+        gap: 8px;
+        margin-bottom: clamp(20px, 3vh, 40px);
+    }
+}
+
+/* Móvil y tablet: la foto pasa a ser el fondo de la tarjeta y el texto va encima */
+@media (max-width: 991px) {
+    .section-service-2 {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .section-service-2 .s-header h2 {
+        font-size: 34px;
+    }
+    .section-service-2 .swiper-slide .wg-service-2 {
+        position: relative !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: calc(100svh - 150px);
+        border-radius: 12px;
+        overflow: hidden;
+        gap: 0;
+    }
+    .section-service-2 .wg-service-2 .main-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+    }
+    .section-service-2 .wg-service-2 .main-image .image,
+    .section-service-2 .wg-service-2 .main-image .image img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+    .section-service-2 .wg-service-2 .main-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(36, 22, 20, 0.35) 0%, rgba(36, 22, 20, 0.88) 55%);
+    }
+    .section-service-2 .wg-service-2 .center {
+        position: relative;
+        z-index: 1;
+        padding: 22px 20px 20px;
+    }
+    .section-service-2 .wg-service-2 .desc {
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 16px;
+    }
+    .section-service-2 .wg-service-2 .br-line {
+        margin-bottom: 16px;
+    }
+    .section-service-2 .wg-service-2 .tf-list {
+        gap: 6px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   ONE VIEW — cada sección cabe en una pantalla del navegador
+   Mínimo una pantalla de alto con el contenido centrado; márgenes,
+   títulos y piezas grandes se escalan con la altura de la ventana (vh).
+   Si en una pantalla muy baja algo no cabe, la sección crece en vez de cortar.
+   ────────────────────────────────────────────────────────────── */
+.section-selected-work,
+.section-process,
+.section-about-me,
+.section-reviews,
+.section-faq,
+.section-cta {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(32px, 7vh, 88px);
+    padding-bottom: clamp(32px, 7vh, 88px);
+}
+.section-selected-work.pb-0 {
+    padding-bottom: clamp(32px, 7vh, 88px) !important;
+}
+.section-process .s-header,
+.section-reviews .s-header,
+.section-faq .s-header,
+.section-cta .s-header {
+    padding-bottom: clamp(20px, 4.5vh, 56px);
+    margin-bottom: 0;
+}
+.section-process .text-display-2,
+.section-reviews .text-display-2,
+.section-faq .text-display-2,
+.section-cta .text-display-2 {
+    font-size: clamp(32px, 7vh, 72px);
+    line-height: 1.05;
+}
+
+/* Especialidades: aire entre la descripción y la etiqueta */
+.section-selected-work .specialty-desc {
+    margin-bottom: 28px;
+}
+
+/* Cómo trabajamos: tarjetas más bajas y escalonado más corto */
+.section-process .wg-process .img-icon {
+    margin-bottom: 12px;
+}
+@media (min-width: 992px) {
+    .section-process .wg-process .img-icon svg {
+        width: clamp(72px, 10vh, 100px);
+        height: clamp(72px, 10vh, 100px);
+        padding: clamp(16px, 2.2vh, 22px);
+    }
+}
+@media (min-width: 1200px) {
+    .section-process .wg-process {
+        height: clamp(320px, calc(100svh - 380px), 460px);
+    }
+    .section-process .swiper-slide:nth-child(2) {
+        margin-top: clamp(24px, 5vh, 56px);
+    }
+    .section-process .swiper-slide:nth-child(3) {
+        margin-top: clamp(48px, 10vh, 112px);
+    }
+}
+
+/* Sobre Nuria / Equipo: foto, texto y trayectoria más compactos */
+.section-about-me .davies-video .video {
+    max-height: min(620px, calc(100svh - 160px));
+    object-fit: cover;
+}
+.section-about-me .suhevic-tabs {
+    margin-bottom: clamp(16px, 3vh, 32px);
+}
+.section-about-me .col-right .h5.desc {
+    font-size: clamp(20px, 3vh, 28px);
+    line-height: 1.3;
+}
+.section-about-me .col-right .br-line,
+.section-about-me .col-right .br-line {
+    margin-top: clamp(16px, 3.5vh, 40px) !important;
+    margin-bottom: clamp(16px, 3.5vh, 40px) !important;
+}
+.section-about-me .experience-list {
+    gap: clamp(6px, 1.2vh, 14px);
+}
+
+/* Preguntas frecuentes: título a la izquierda, preguntas más juntas */
+.section-faq .accordion-faq_item .accordion-action,
+.section-faq .accordion-faq_item .accordion-action.collapsed {
+    padding-top: clamp(10px, 1.8vh, 18px);
+    padding-bottom: clamp(10px, 1.8vh, 18px);
+}
+.section-faq .accordion-faq_item .accordion-content {
+    padding-bottom: 18px;
+}
+.section-faq .accordion-faq_item .accordion-order {
+    max-width: 64px;
+}
+.section-faq .accordion-faq_list {
+    gap: clamp(4px, 1.4vh, 16px);
+}
+
+/* Contacto: formulario a la izquierda; teléfono, WhatsApp, dirección y mapa a la derecha */
+.section-cta .contact-direct {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    margin-bottom: 24px;
+}
+.section-cta .contact-direct .contact-direct-wide {
+    grid-column: 1 / -1;
+}
+.section-cta .suhevic-map-wrap iframe {
+    height: clamp(180px, 28vh, 300px);
+}
+@media (min-width: 992px) {
+    .section-cta .contact-aside {
+        padding-left: clamp(16px, 3vw, 48px);
+    }
+}
+@media (max-width: 991px) {
+    .section-cta .contact-aside {
+        margin-top: 40px;
+    }
+}
+
+/* Cómo trabajamos entre 1200 y 1439px: las tarjetas de 509px fijos no caben
+   en tres columnas escalonadas; se ajustan al ancho disponible */
+@media (min-width: 1200px) and (max-width: 1439px) {
+    .section-process .wg-process {
+        width: auto;
+        max-width: none;
+    }
+    .section-process .swiper-process {
+        padding-left: 0;
+    }
+}
+
+/* Otros servicios: las barras "//" de las listas en blanco (granate sobre granate no se veían) */
+.section-service-2 .wg-service-2 .tf-list .text-primary {
+    color: rgba(255, 255, 255, 0.7) !important;
 }
